@@ -1,13 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GridManager : MonoBehaviour
 {
+    public Image CellImage;
+    public Sprite x;
+    public Sprite o;
+    static bool xTurn = true;
+
+
     // Start is called before the first frame update
     void Start()
     {
-        OnClicked();
+
     }
 
     // Update is called once per frame
@@ -17,6 +24,25 @@ public class GridManager : MonoBehaviour
     }
     public void OnClicked()
     {
-        Debug.Log("Button Clicked");
+        if(CellImage.sprite==null)
+        {
+            if(xTurn)
+            {
+                CellImage.sprite = x;
+            }
+            else
+            {
+                CellImage.sprite = o;
+            }
+        }
+        if(xTurn==true)
+        {
+            xTurn = false;
+        }
+        else
+        {
+            xTurn = true;
+        }
+        
     }
 }
